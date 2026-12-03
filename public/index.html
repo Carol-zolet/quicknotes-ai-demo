@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>QuickNotes AI (demo)</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; color: #111827; }
+  h1 { font-size: 20px; }
+  input, textarea { width: 100%; padding: 8px; margin: 4px 0 10px; box-sizing: border-box; }
+  button { padding: 8px 14px; margin-right: 6px; cursor: pointer; }
+  .note { border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px; margin-bottom: 8px; }
+  #adminArea { display: none; margin-top: 20px; padding-top: 10px; border-top: 1px solid #e5e7eb; }
+  .warn { color: #92400e; background: #fef3c7; padding: 8px; border-radius: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>QuickNotes AI <small>(deliberately vulnerable demo — portfolio sample)</small></h1>
+  <p class="warn">Run locally only, with test accounts. Do not deploy publicly.</p>
+
+  <div id="loginBox">
+    <h3>Login</h3>
+    <input id="email" placeholder="email" value="alice@example.test" />
+    <input id="password" type="password" placeholder="password" value="Password123!" />
+    <button onclick="login()">Log in</button>
+  </div>
+
+  <div id="app" style="display:none">
+    <h3>Your notes</h3>
+    <div id="notes"></div>
+    <input id="title" placeholder="Note title" />
+    <textarea id="body" placeholder="Note body"></textarea>
+    <button onclick="addNote()">Add note</button>
+
+    <h3>Look up a note by ID</h3>
+    <input id="lookupId" placeholder="note id, e.g. 1 or 2" />
+    <button onclick="lookupNote()">Fetch note</button>
+    <pre id="lookupResult"></pre>
+
+    <!-- Admin button is only hidden here; the server endpoint has no real check (C-03). -->
+    <div id="adminArea">
+      <button onclick="resetAll()">Reset all notes (admin)</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

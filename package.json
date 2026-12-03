@@ -1,0 +1,15 @@
+{
+  "name": "quicknotes-ai-demo",
+  "version": "1.0.0",
+  "description": "Deliberately vulnerable demo app (QuickNotes AI) built for a security-review portfolio sample. Mimics patterns common in apps built fast with AI tools + a backend-as-a-service.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.3.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
